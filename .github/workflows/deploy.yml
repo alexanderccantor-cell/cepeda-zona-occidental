@@ -17,6 +17,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./aplicación cepeda-zona-occidental
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,6 +29,7 @@ jobs:
         with:
           node-version: 20
           cache: 'npm'
+          cache-dependency-path: './aplicación cepeda-zona-occidental/package-lock.json'
 
       - name: Install dependencies
         run: npm ci
@@ -38,13 +42,10 @@ jobs:
           mkdir -p dist/data
           cp -r data/* dist/data/ 2>/dev/null || true
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './dist'
+          path: './aplicación cepeda-zona-occidental/dist'
 
   deploy:
     environment:
